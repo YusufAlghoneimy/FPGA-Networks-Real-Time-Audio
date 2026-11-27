@@ -6,7 +6,7 @@ You can write the Verilog and testbench files either in VScode or directly in Qu
 
 To verify the validity of the code written, use modelsim software
 
-Quartus: https://www.altera.com/downloads/simulation-tools/modelsim-fpgas-standard-edition-software-version-18-1
+Quartus: https://www.altera.com/downloads/fpga-development-tools/quartus-prime-lite-edition-design-software-version-18-1-windows
 
 modelsim: https://www.altera.com/downloads/simulation-tools/modelsim-fpgas-standard-edition-software-version-18-1
 
