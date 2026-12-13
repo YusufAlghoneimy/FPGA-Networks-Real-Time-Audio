@@ -1,7 +1,6 @@
-# Aliaa & Zeinab — SPI Link, DAC Playback, and CP2102 TTL Output
+ SPI Link, DAC Playback, and CP2102 TTL Output
 
-This folder contains **only** Aliaa & Zeinab's modules (no duplicates of `Ahmed/rtl/`).
-The Quartus `.qsf` files reference Ahmed's shared I2S and FIFO modules directly via `../../Ahmed/rtl/`.
+
 
 ## Contents
 - `rtl/`
@@ -15,12 +14,3 @@ The Quartus `.qsf` files reference Ahmed's shared I2S and FIFO modules directly 
 - `tests/uart_test/` — Standalone CP2102 tone test (~509 Hz sine @ 8,138 Hz)
 - `pc/` — `pc_audio_rx.py` (WAV recorder), `pc_audio_live.py` (real-time playback), `requirements.txt`
 
-## Quick ModelSim Commands (Run from repo root)
-```tcl
-vlib work
-vlog Ahmed/rtl/sync_fifo.v "Aliaa&Zeinab/rtl/spi_*.v" "Aliaa&Zeinab/tb/tb_spi_link.v"
-vsim -c tb_spi_link -do "run -all; quit"
-
-vlog "Aliaa&Zeinab/rtl/uart_tx.v" "Aliaa&Zeinab/tb/tb_uart_tx.v"
-vsim -c tb_uart_tx -do "run -all; quit"
-```
