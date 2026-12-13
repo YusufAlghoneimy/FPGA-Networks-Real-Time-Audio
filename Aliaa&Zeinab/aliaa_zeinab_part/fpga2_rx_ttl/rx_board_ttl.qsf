@@ -1,0 +1,40 @@
+# Version 2: FPGA 2 Receiver -> CP2102 USB-to-TTL -> PC Audio
+# Uses Aliaa & Zeinab's SPI + UART modules + Ahmed's shared modules from ../../Ahmed/rtl/
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M50DAF484C7G
+set_global_assignment -name TOP_LEVEL_ENTITY rx_board_uart
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+
+set_global_assignment -name SDC_FILE rx_board_ttl.sdc
+# Aliaa & Zeinab modules
+set_global_assignment -name VERILOG_FILE ../rtl/rx_board_uart.v
+set_global_assignment -name VERILOG_FILE ../rtl/spi_slave.v
+set_global_assignment -name VERILOG_FILE ../rtl/spi_pkt_parser.v
+set_global_assignment -name VERILOG_FILE ../rtl/uart_tx.v
+# Shared modules from Ahmed's folder
+set_global_assignment -name VERILOG_FILE ../../Ahmed/rtl/reset_sync.v
+set_global_assignment -name VERILOG_FILE ../../Ahmed/rtl/sync_fifo.v
+
+set_location_assignment PIN_P11 -to clk
+set_location_assignment PIN_B8  -to rst_n
+set_location_assignment PIN_V10 -to spi_sclk
+set_location_assignment PIN_V9  -to spi_mosi
+set_location_assignment PIN_V8  -to spi_cs_n
+set_location_assignment PIN_AA5 -to uart_txd
+set_location_assignment PIN_A8  -to led_playing
+set_location_assignment PIN_A9  -to led_crc_err
+set_location_assignment PIN_A10 -to led_lost
+set_location_assignment PIN_B10 -to led_problem
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to spi_sclk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to spi_mosi
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to spi_cs_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_txd
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led_playing
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led_crc_err
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led_lost
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led_problem

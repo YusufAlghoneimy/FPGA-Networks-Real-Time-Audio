@@ -1,0 +1,19 @@
+# Standalone CP2102 UART tone test (~509 Hz sine @ 8,138 Hz, 115200 baud)
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M50DAF484C7G
+set_global_assignment -name TOP_LEVEL_ENTITY uart_test_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name SDC_FILE uart_test.sdc
+set_global_assignment -name VERILOG_FILE ../../rtl/uart_test_top.v
+set_global_assignment -name VERILOG_FILE ../../rtl/uart_tx.v
+set_global_assignment -name VERILOG_FILE ../../../Ahmed/rtl/reset_sync.v
+
+set_location_assignment PIN_P11 -to clk
+set_location_assignment PIN_B8  -to rst_n
+set_location_assignment PIN_AA5 -to uart_txd
+set_location_assignment PIN_A8  -to led
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to uart_txd
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led
