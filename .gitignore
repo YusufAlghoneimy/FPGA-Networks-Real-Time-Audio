@@ -1,0 +1,10 @@
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.vcd
+*.vvp
+*.wlf
+work/
+__pycache__/

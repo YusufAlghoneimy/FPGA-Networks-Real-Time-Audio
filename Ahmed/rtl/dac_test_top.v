@@ -3,10 +3,10 @@
 // Plays a steady 763 Hz tone into the PCM5102A so the DAC, its wiring and the
 // speaker can be checked on their own. Uses the fixed I2S clock (perfectly
 // regular BCK), so it also shows whether the DAC accepts the 48.83 kHz rate.
-//   LEDR0 : blinks about twice a second while the design runs
+//   led : blinks about twice a second while the design runs (LED1 on the RZ board)
 module dac_test_top (
-    input  wire clk,      // 50 MHz (MAX10_CLK1_50)
-    input  wire rst_n,    // KEY0
+    input  wire clk,      // 50 MHz board clock
+    input  wire rst_n,    // RESET button (low when pressed)
     output wire bclk,     // PCM5102A BCK
     output wire ws,       // PCM5102A LCK
     output wire dac_sd,   // PCM5102A DIN
