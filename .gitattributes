@@ -1,0 +1,12 @@
+* text=auto
+
+# Language statistics: Verilog and Python are the source; Quartus files are not code
+*.qsf  linguist-detectable=false
+*.qpf  linguist-detectable=false
+*.sdc  linguist-detectable=false
+
+# Binary files: never touch line endings
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.sof  binary

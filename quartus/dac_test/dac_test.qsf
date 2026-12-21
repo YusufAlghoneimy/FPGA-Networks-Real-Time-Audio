@@ -1,0 +1,36 @@
+# FPGA 2 output side test on the RZ-EasyFPGA A2.2: steady 763 Hz tone into the PCM5102A.
+# Open dac_test.qpf in Quartus and press Compile. Pins are already assigned.
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY dac_test_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+# Unused pins: inputs with a weak pull-up, so the buzzer, the 7-segment
+# display and the other LEDs stay off (they are all active low).
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+
+set_global_assignment -name SDC_FILE dac_test.sdc
+set_global_assignment -name VERILOG_FILE ../../rtl/tests/dac_test_top.v
+set_global_assignment -name VERILOG_FILE ../../rtl/common/reset_sync.v
+set_global_assignment -name VERILOG_FILE ../../rtl/common/i2s_clkgen.v
+set_global_assignment -name VERILOG_FILE ../../rtl/fpga2_rx/i2s_tx.v
+
+# 50 MHz oscillator and the RESET button (low when pressed)
+set_location_assignment PIN_23 -to clk
+set_location_assignment PIN_25 -to rst_n
+
+# PCM5102A on header P1: BCK = P1-24 (pin 141), LCK = P1-26 (pin 143), DIN = P1-28 (pin 1)
+# These are the same pins the full receiver uses for the DAC.
+set_location_assignment PIN_141 -to bclk
+set_location_assignment PIN_143 -to ws
+set_location_assignment PIN_1   -to dac_sd
+
+# Lowest drive current on the DAC lines, to stop ringing on the jumper wires
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to bclk
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to ws
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to dac_sd
+
+# LED1 blinks about twice a second while the design runs
+set_location_assignment PIN_87 -to led

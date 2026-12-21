@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Real Time Audio Transmission Between Two FPGAs: CRC Checked Packets over SPI with a CP2102 Link to a Laptop"
+abstract: >-
+  Live audio sent from an INMP441 I2S microphone on one Cyclone IV FPGA board to
+  a second board over a three wire SPI link, in numbered 372 byte packets protected
+  by a CRC32 check. The receiver checks every packet, conceals short losses, keeps a
+  jitter buffer and tracks the sender's clock with a PI controller, then sends the
+  audio through a CP2102 USB to TTL adapter to a Python player on a laptop.
+  Includes the Verilog for both boards, Quartus projects, bitstreams, testbenches,
+  the laptop player and the project report.
+authors:
+  - given-names: Yusuf Osama
+    family-names: Alghoneimy
+    affiliation: German International University
+  - given-names: Aliaa
+    family-names: Tarek
+    affiliation: German International University
+  - given-names: Zeinab
+    family-names: Mahmoud
+    affiliation: German International University
+  - given-names: Ahmed
+    family-names: Subhi
+    affiliation: German International University
+repository-code: "https://github.com/YusufAlghoneimy/FPGA-Networks-Real-Time-Audio"
+date-released: 2026-12-21
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - FPGA
+  - Verilog
+  - Cyclone IV
+  - real time audio
+  - I2S
+  - INMP441
+  - SPI
+  - CRC32
+  - jitter buffer
+  - clock recovery
+  - packet loss concealment
+  - UART
+  - CP2102

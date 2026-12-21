@@ -1,10 +1,25 @@
+# Quartus build output (recreated on compile)
 db/
 incremental_db/
 output_files/
 simulation/
+greybox_tmp/
 *.qws
+*.bak
+
+# Simulation output
+sim/build/
+work/
+transcript
 *.vcd
 *.vvp
 *.wlf
-work/
+
+# Python
 __pycache__/
+*.pyc
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
