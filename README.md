@@ -22,7 +22,7 @@
 
 <br>
 
-Two FPGA boards, three jumper wires and a shared ground. The task was to carry live speech from a microphone on one board to the other and play it on a laptop in real time, without gaps or clicks, while treating the wires between the boards as a small network: the audio travels in numbered packets protected by a CRC32 check, and the receiver checks every packet before it uses a single sample.
+The task was to carry live speech from a microphone on one board to the other and play it on a laptop in real time, without gaps or clicks, while treating the wires between the boards as a small network: the audio travels in numbered packets protected by a CRC32 check, and the receiver checks every packet before it uses a single sample.
 
 This repository is the complete record of that system. FPGA 1 reads an INMP441 I2S microphone at 48,828 samples per second, packs 120 samples at a time into 372 byte packets and sends them over SPI. FPGA 2 rejects damaged packets, fills short gaps from lost ones, buffers about 6 ms of audio and steers its playback clock to follow the sender's crystal. The audio then leaves FPGA 2 as serial data, a CP2102 adapter carries it into a laptop over USB, and a Python player cleans it up and plays it. Everything here was simulated as a whole system, built in Quartus for two RZ-EasyFPGA A2.2 boards and tested on the real hardware.
 
@@ -456,7 +456,7 @@ FPGA-Networks-Real-Time-Audio
 
 **Supervision.** Eng. Shehab Hesham.
 
-Built for the Computer Networks course, German International University, Egypt, 2026. Group 1.
+Built for the Introduction to Computer Networks course, German International University, Egypt, 2026.
 
 
 ## Licence
