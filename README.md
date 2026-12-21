@@ -458,23 +458,9 @@ FPGA-Networks-Real-Time-Audio
 
 Built for the Computer Networks course, German International University, Egypt, 2026. Group 1.
 
-## Cite this work
 
-```bibtex
-@misc{alghoneimy_2026_fpga_audio,
-  author       = {Alghoneimy, Yusuf Osama and Tarek, Aliaa and Mahmoud, Zeinab and Subhi, Ahmed},
-  title        = {Real Time Audio Transmission Between Two FPGAs: CRC Checked Packets over SPI with a CP2102 Link to a Laptop},
-  year         = {2026},
-  publisher    = {GitHub},
-  howpublished = {\url{https://github.com/YusufAlghoneimy/FPGA-Networks-Real-Time-Audio}},
-  note         = {Computer Networks course project, German International University}
-}
-```
-
-GitHub also offers this citation from [`CITATION.cff`](CITATION.cff) through the *Cite this repository* button.
-
-## Licence and image credits
+## Licence
 
 - **Code** (Verilog, Quartus projects, Python): [MIT](LICENSE).
 - **Report, diagrams, figures and photos of the setup**: [CC BY 4.0](LICENSE-CC-BY-4.0.md). Reuse them freely with attribution.
-- **Module photos** belong to their owners and are not covered by either licence: RZ-EasyFPGA A2.2 from the Makers Electronics listing (makerselectronics.com), INMP441 and CP2102 from components101.com, PCM5102A by Jeremy Cook on embeddedcomputing.com.
+
